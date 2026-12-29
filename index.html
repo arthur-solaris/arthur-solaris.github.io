@@ -16,12 +16,17 @@
   <meta property="og:site_name" content="ARTHUR SOLARIS 亞瑟昭策" />
   <meta property="og:title" content="ARTHUR SOLARIS 亞瑟昭策 — 在財務報表之外，看見局勢與人性的底牌" />
   <meta property="og:description" content="專為企業主、創業者與高淨值家庭打造的商業決策與戰略諮詢。整合紫微斗數、八字四柱、西洋占星與奇門遁甲，提供進退的座標。" />
+  <meta property="og:image" content="https://arthur-solaris.com/og-cover.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="ARTHUR SOLARIS 亞瑟昭策 — 商業決策與戰略命理諮詢" />
   <meta property="og:locale" content="zh_TW" />
   <meta property="og:locale:alternate" content="en_US" />
   <meta property="og:locale:alternate" content="ja_JP" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="ARTHUR SOLARIS 亞瑟昭策 — Strategy & Metaphysics Advisory" />
   <meta name="twitter:description" content="結合紫微斗數、八字四柱、西洋占星與奇門遁甲的企業決策與家族傳承戰略諮詢。" />
+  <meta name="twitter:image" content="https://arthur-solaris.com/og-cover.jpg" />
 
   <!-- Structured Data -->
   <script type="application/ld+json">
@@ -31,6 +36,7 @@
     "name": "ARTHUR SOLARIS 亞瑟昭策",
     "alternateName": "Arthur Solaris Strategy & Metaphysics Advisory",
     "url": "https://arthur-solaris.com",
+    "image": "https://arthur-solaris.com/og-cover.jpg",
     "description": "專為企業主、創業者與高淨值家庭打造的商業決策與戰略諮詢，整合紫微斗數、八字四柱、西洋占星與奇門遁甲。",
     "email": "arthur@arthur-solaris.com",
     "areaServed": ["TW", "HK", "SG", "JP", "US"],
@@ -42,10 +48,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&family=LXGW+WenKai+TC:wght@400;700&family=Montserrat:wght@300;400;500;600&family=Noto+Sans+JP:wght@300;400;500;600&family=Noto+Sans+TC:wght@300;400;500;600&family=Noto+Serif+TC:wght@400;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Shippori+Mincho:wght@400;600;700&display=swap" rel="stylesheet" />
-  <script type="module" crossorigin src="/assets/index-CO_e44ft.js"></script>
+  <script type="module" crossorigin src="/assets/index-BAWIQj2e.js"></script>
   <link rel="modulepreload" crossorigin href="/assets/three-CoMqLZUo.js">
   <link rel="modulepreload" crossorigin href="/assets/motion-DKHPYomC.js">
-  <link rel="stylesheet" crossorigin href="/assets/index-BpVvQTEP.css">
+  <link rel="stylesheet" crossorigin href="/assets/index-DE1coCaT.css">
 </head>
 <body>
   <!-- CINEMATIC 1.4s ECLIPSE CURTAIN PRELOADER -->
@@ -139,7 +145,10 @@
         <a href="#services" class="mobile-link" data-i18n="nav.services">服務階梯</a>
         <a href="#cases" class="mobile-link" data-i18n="nav.cases">匿名實例</a>
         <a href="#application" class="mobile-link mobile-link--cta" data-i18n="nav.apply">申請諮詢</a>
-        <button type="button" id="mobileDeskBtn" class="mobile-link" style="display:none; color: var(--brass);" data-i18n="nav.desk">主理人工作台</button>
+        <button type="button" id="mobileDeskBtn" class="mobile-link" style="display:none; color: var(--brass);">
+          <span data-i18n="nav.desk">主理人工作台</span>
+          <span id="mobileDeskCountBadge"></span>
+        </button>
         <button type="button" id="mobileAuthBtn" class="mobile-link" style="font-size: 0.8rem; color: var(--mist);" data-i18n="nav.signIn">Google 登入</button>
       </div>
     </div>
@@ -585,7 +594,7 @@
                 </div>
               </div>
             </div>
-            <a href="#application" data-select-type="合夥評估" class="tier-cta service-cta" data-i18n="services.cta">申請此方案</a>
+            <a href="#application" data-select-type="合夥評估" data-select-plan="關鍵決策單案評估（NT$ 36,000 起）" class="tier-cta service-cta" data-i18n="services.cta">申請此方案</a>
           </article>
 
           <article class="tier-card tier-card--featured corner-frame reveal" style="transition-delay: 170ms;">
@@ -607,7 +616,7 @@
                 </div>
               </div>
             </div>
-            <a href="#application" data-select-type="家族傳承" class="tier-cta tier-cta--featured service-cta" data-i18n="services.cta">申請此方案</a>
+            <a href="#application" data-select-type="家族傳承" data-select-plan="家族天賦與傳承藍圖（NT$ 58,000 起）" class="tier-cta tier-cta--featured service-cta" data-i18n="services.cta">申請此方案</a>
           </article>
 
           <article class="tier-card reveal" style="transition-delay: 260ms;">
@@ -629,7 +638,7 @@
                 </div>
               </div>
             </div>
-            <a href="#application" data-select-type="年度幕僚" class="tier-cta service-cta" data-i18n="services.ctaInvite">提交幕僚申請</a>
+            <a href="#application" data-select-type="年度幕僚" data-select-plan="企業主年度決策幕僚（申請與邀請制）" class="tier-cta service-cta" data-i18n="services.ctaInvite">提交幕僚申請</a>
           </article>
         </div>
 
@@ -657,7 +666,7 @@
                 <p class="qimen-card-price" data-i18n="qimen.l1.price">NT$ 12,000 <span class="tier-price-unit">/ 年</span></p>
                 <p class="qimen-card-body" data-i18n="qimen.l1.body">主掌全年根本氣場與結構底盤，預先穩固年度大局與抗風險根基。</p>
               </div>
-              <a href="#application" data-select-type="奇門遁甲盤局" class="tier-cta service-cta" data-i18n="qimen.cta">申請此盤局</a>
+              <a href="#application" data-select-type="奇門遁甲盤局" data-select-plan="奇門遁甲｜年盤（NT$ 12,000 / 年）" class="tier-cta service-cta" data-i18n="qimen.cta">申請此盤局</a>
             </article>
 
             <article class="qimen-tier-card reveal">
@@ -670,7 +679,7 @@
                 <p class="qimen-card-price" data-i18n="qimen.l2.price">NT$ 3,800 <span class="tier-price-unit">/ 月</span></p>
                 <p class="qimen-card-body" data-i18n="qimen.l2.body">主掌當月節氣流轉與階段機緣，精準放大當月財運、業績與貴人動能。</p>
               </div>
-              <a href="#application" data-select-type="奇門遁甲盤局" class="tier-cta service-cta" data-i18n="qimen.cta">申請此盤局</a>
+              <a href="#application" data-select-type="奇門遁甲盤局" data-select-plan="奇門遁甲｜月盤（NT$ 3,800 / 月）" class="tier-cta service-cta" data-i18n="qimen.cta">申請此盤局</a>
             </article>
 
             <article class="qimen-tier-card reveal">
@@ -683,7 +692,7 @@
                 <p class="qimen-card-price qimen-card-price--success" data-i18n="qimen.l3.price">採事成收費制</p>
                 <p class="qimen-card-body" data-i18n="qimen.l3.body">鎖定單日吉方與短期行動切入點，適合關鍵拜訪、啟動與階段推進。</p>
               </div>
-              <a href="#application" data-select-type="奇門遁甲盤局" class="tier-cta service-cta" data-i18n="qimen.cta">申請此盤局</a>
+              <a href="#application" data-select-type="奇門遁甲盤局" data-select-plan="奇門遁甲｜日盤（事成收費制）" class="tier-cta service-cta" data-i18n="qimen.cta">申請此盤局</a>
             </article>
 
             <article class="qimen-tier-card reveal">
@@ -696,7 +705,7 @@
                 <p class="qimen-card-price qimen-card-price--success" data-i18n="qimen.l4.price">採事成收費制</p>
                 <p class="qimen-card-body" data-i18n="qimen.l4.body">精準鎖定單一時辰（兩小時）氣機窗口，專用於重大談判、簽約與關鍵破局。</p>
               </div>
-              <a href="#application" data-select-type="奇門遁甲盤局" class="tier-cta service-cta" data-i18n="qimen.cta">申請此盤局</a>
+              <a href="#application" data-select-type="奇門遁甲盤局" data-select-plan="奇門遁甲｜時盤（事成收費制）" class="tier-cta service-cta" data-i18n="qimen.cta">申請此盤局</a>
             </article>
           </div>
 
@@ -714,7 +723,7 @@
                 <span class="qimen-package-price">NT$ 45,600</span>
                 <span class="qimen-package-sub" data-i18n="qimen.pkg.sub">原價 NT$ 57,600 · 贈價值 NT$ 12,000 年盤</span>
               </div>
-              <a href="#application" data-select-type="奇門遁甲盤局" class="btn btn-primary service-cta" data-i18n="qimen.pkg.cta">申請年度體用專案</a>
+              <a href="#application" data-select-type="奇門遁甲盤局" data-select-plan="奇門遁甲｜年度體用專案（全年月盤贈年盤 NT$ 45,600）" class="btn btn-primary service-cta" data-i18n="qimen.pkg.cta">申請年度體用專案</a>
             </div>
           </div>
 
@@ -1103,23 +1112,30 @@
   </main>
 
   <!-- PRINCIPAL DESK MODAL -->
-  <div id="deskBackdrop" class="desk-backdrop" role="dialog" aria-modal="true" aria-labelledby="deskHeading">
-    <div class="desk-modal">
+  <div id="deskBackdrop" class="desk-backdrop" data-lenis-prevent role="dialog" aria-modal="true" aria-labelledby="deskHeading">
+    <div class="desk-modal" data-lenis-prevent>
       <div class="desk-header">
         <div>
           <h2 id="deskHeading" class="desk-title" data-i18n="desk.title">主理人諮詢審核工作台</h2>
           <p class="desk-subtitle" data-i18n="desk.subtitle">所有保密申請案件總覽與進度管理</p>
         </div>
-        <button type="button" id="deskCloseBtn" class="desk-close" data-i18n="desk.close">關閉</button>
+        <div class="desk-header-actions">
+          <button type="button" id="deskExportBtn" class="desk-export-btn" data-i18n="desk.export">匯出 CSV</button>
+          <button type="button" id="deskCloseBtn" class="desk-close" data-i18n="desk.close">關閉</button>
+        </div>
       </div>
       <div class="desk-body">
-        <div class="desk-filters" role="group" aria-label="Application Status Filters">
-          <button type="button" class="filter-btn desk-filter-btn active" data-desk-filter="all" aria-pressed="true" data-i18n="desk.all">全部案件</button>
-          <button type="button" class="filter-btn desk-filter-btn" data-desk-filter="pending" aria-pressed="false" data-i18n="status.pending">審核中</button>
-          <button type="button" class="filter-btn desk-filter-btn" data-desk-filter="approved" aria-pressed="false" data-i18n="status.approved">已通過初審</button>
-          <button type="button" class="filter-btn desk-filter-btn" data-desk-filter="scheduled" aria-pressed="false" data-i18n="status.scheduled">已安排會議</button>
-          <button type="button" class="filter-btn desk-filter-btn" data-desk-filter="archived" aria-pressed="false" data-i18n="status.archived">已結案</button>
+        <div class="desk-toolbar">
+          <div class="desk-filters" role="group" aria-label="Application Status Filters">
+            <button type="button" class="filter-btn desk-filter-btn active" data-desk-filter="all" aria-pressed="true"><span data-i18n="desk.all">全部案件</span><span class="desk-filter-count" data-count-for="all"></span></button>
+            <button type="button" class="filter-btn desk-filter-btn" data-desk-filter="pending" aria-pressed="false"><span data-i18n="status.pending">審核中</span><span class="desk-filter-count" data-count-for="pending"></span></button>
+            <button type="button" class="filter-btn desk-filter-btn" data-desk-filter="approved" aria-pressed="false"><span data-i18n="status.approved">已通過初審</span><span class="desk-filter-count" data-count-for="approved"></span></button>
+            <button type="button" class="filter-btn desk-filter-btn" data-desk-filter="scheduled" aria-pressed="false"><span data-i18n="status.scheduled">已安排會議</span><span class="desk-filter-count" data-count-for="scheduled"></span></button>
+            <button type="button" class="filter-btn desk-filter-btn" data-desk-filter="archived" aria-pressed="false"><span data-i18n="status.archived">已結案</span><span class="desk-filter-count" data-count-for="archived"></span></button>
+          </div>
+          <input type="search" id="deskSearchInput" class="desk-search" placeholder="搜尋姓名、公司、信箱或內容..." data-i18n-placeholder="desk.searchPh" aria-label="Search applications" />
         </div>
+        <div id="deskToast" class="desk-toast" role="status" aria-live="polite"></div>
         <div id="deskList" class="desk-list"></div>
       </div>
     </div>
