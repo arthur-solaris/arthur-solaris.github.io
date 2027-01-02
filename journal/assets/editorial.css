@@ -1,0 +1,861 @@
+/* ==========================================================================
+   ARTHUR SOLARIS — THE SOLARIS JOURNAL (Eastern Minimalist Editorial System)
+   Warm Xuan Paper × Deep Pine-Ink × Restrained Cinnabar & Antique Brass
+   ========================================================================== */
+:root {
+  --paper: #F4EFE6;
+  --paper-soft: #EDE7DC;
+  --ink: #111C18;
+  --ink-deep: #0D1713;
+  --ink-muted: #4E5A54;
+  --ink-faint: #7F786D;
+  --brass: #9C7A42;
+  --brass-light: #C6A268;
+  --brass-bright: #E2C38E;
+  --cinnabar: #8D4E37;
+  --hairline: rgba(17, 28, 24, 0.13);
+  --hairline-mid: rgba(17, 28, 24, 0.18);
+  --hairline-strong: rgba(17, 28, 24, 0.72);
+  --font-sans: 'Helvetica Neue', 'PingFang TC', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif-zh: 'Songti TC', 'Noto Serif TC', 'STSong', 'Apple LiSung', Georgia, serif;
+  --font-kaiti: 'LXGW WenKai TC', 'Kaiti TC', 'STKaiti', 'BiauKai', serif;
+  --font-fashion: 'Cormorant Garamond', 'Didot', 'Bodoni 72', 'Baskerville', Georgia, serif;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --container-max: 1280px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--paper);
+  color: var(--ink);
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--brass);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--brass-light);
+  color: var(--ink-deep);
+}
+
+/* Hide raw semantic source once editorial shell mounts (keeps full SEO crawlability) */
+body.solaris-editorial-ready > header:not(.se-header),
+body.solaris-editorial-ready > footer:not(.se-footer),
+body.solaris-editorial-ready #journal,
+body.solaris-editorial-ready #more {
+  display: none !important;
+}
+
+/* Subtle Xuan Paper Texture */
+.se-paper-grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Container */
+.se-wrap {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+@media (min-width: 640px) {
+  .se-wrap { padding-inline: 2.5rem; }
+}
+
+/* 1. Sticky Deep Pine-Ink Header */
+.se-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--ink-deep);
+  color: #F2EDE4;
+  border-bottom: 1px solid rgba(198, 162, 104, 0.25);
+}
+
+.se-header-inner {
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.se-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.se-brand-mark {
+  width: 24px;
+  height: 24px;
+  color: var(--brass-light);
+  flex-shrink: 0;
+}
+
+.se-brand-text {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+}
+
+.se-brand-zh {
+  font-family: var(--font-kaiti);
+  font-size: 17px;
+  letter-spacing: 0.28em;
+  color: #F5EFE3;
+}
+
+.se-brand-en {
+  display: none;
+  font-family: var(--font-fashion);
+  font-size: 12px;
+  letter-spacing: 0.3em;
+  color: var(--brass-light);
+}
+@media (min-width: 640px) {
+  .se-brand-en { display: inline; }
+}
+
+.se-nav {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  color: #C5CFC9;
+}
+@media (min-width: 640px) {
+  .se-nav { gap: 2.25rem; }
+}
+
+.se-nav a {
+  transition: color 0.25s ease;
+}
+.se-nav a:hover {
+  color: var(--brass-bright);
+}
+.se-nav-active {
+  color: var(--brass-bright);
+}
+.se-nav-app {
+  display: none;
+}
+@media (min-width: 640px) {
+  .se-nav-app { display: inline; }
+}
+.se-nav-cta {
+  color: var(--brass-bright);
+}
+.se-nav-cta:hover {
+  color: #FFFFFF;
+}
+
+/* Main Body Area */
+.se-main {
+  padding-bottom: 6rem;
+}
+
+/* 2. Grand Eastern Masthead */
+.se-masthead {
+  padding-top: 3.5rem;
+  padding-bottom: 2.5rem;
+  border-bottom: 1px solid var(--hairline);
+}
+@media (min-width: 640px) {
+  .se-masthead {
+    padding-top: 5rem;
+    padding-bottom: 3rem;
+  }
+}
+
+.se-masthead-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 1.85rem;
+}
+@media (min-width: 768px) {
+  .se-masthead-grid {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+}
+
+.se-title-lockup {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.25rem;
+}
+@media (min-width: 640px) {
+  .se-title-lockup { gap: 1.5rem; }
+}
+
+.se-mini-seal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 0.35rem;
+  padding: 0.24rem 0.28rem;
+  border: 1px solid rgba(141, 78, 55, 0.55);
+  color: var(--cinnabar);
+  font-family: var(--font-kaiti);
+  font-size: 11px;
+  line-height: 1.05;
+  letter-spacing: 0.14em;
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  user-select: none;
+  flex-shrink: 0;
+}
+
+.se-eyebrow {
+  margin: 0 0 0.7rem;
+  font-family: var(--font-fashion);
+  font-size: 12px;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--brass);
+}
+
+.se-h1 {
+  margin: 0;
+  font-family: var(--font-serif-zh);
+  font-weight: 400;
+  font-size: clamp(2.15rem, 4.5vw, 3.5rem);
+  line-height: 1.16;
+  letter-spacing: 0.14em;
+  color: var(--ink);
+}
+
+.se-intro {
+  margin: 0;
+  font-family: var(--font-serif-zh);
+  font-weight: 400;
+  font-size: 14.5px;
+  line-height: 1.98;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+  max-width: 28rem;
+}
+@media (min-width: 768px) {
+  .se-intro {
+    font-size: 15px;
+    text-align: right;
+  }
+}
+
+/* 3. Whisper-Quiet Hairline Category Bar */
+.se-catbar {
+  padding-block: 1rem;
+  border-bottom: 1px solid var(--hairline);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.se-catlist {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.se-catlist::-webkit-scrollbar {
+  display: none;
+}
+@media (min-width: 640px) {
+  .se-catlist { gap: 2.25rem; }
+}
+
+.se-cat-btn {
+  position: relative;
+  padding-block: 0.42rem;
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  color: rgba(17, 28, 24, 0.54);
+  white-space: nowrap;
+  transition: color 0.25s ease;
+}
+.se-cat-btn:hover,
+.se-cat-btn.is-active {
+  color: var(--ink);
+}
+.se-cat-btn.is-empty {
+  opacity: 0.42;
+}
+.se-cat-btn::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--cinnabar);
+  transform: scaleX(0);
+  transition: transform 0.35s var(--ease-out);
+}
+.se-cat-btn.is-active::after {
+  transform: scaleX(1);
+}
+
+.se-count {
+  display: none;
+  font-family: var(--font-fashion);
+  font-size: 12px;
+  letter-spacing: 0.26em;
+  color: var(--ink-faint);
+  white-space: nowrap;
+}
+@media (min-width: 640px) {
+  .se-count { display: inline; }
+}
+
+/* Vertical Calligraphy Utility */
+.se-vtext {
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  letter-spacing: 0.28em;
+}
+
+/* Frameless Photographic Plate */
+.se-plate {
+  position: relative;
+  overflow: hidden;
+  background: #17221D;
+}
+.se-plate--4x3 { aspect-ratio: 4 / 3; }
+.se-plate--4x5 { aspect-ratio: 4 / 5; }
+.se-plate--16x10 { aspect-ratio: 16 / 10; }
+
+.se-plate-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 1.2s var(--ease-out), opacity 0.35s ease;
+  will-change: transform, opacity;
+}
+
+/* Hairline Underline Link */
+.se-ink-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding-bottom: 4px;
+  font-size: 12px;
+  letter-spacing: 0.24em;
+  color: var(--ink);
+}
+.se-ink-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.28;
+}
+.se-ink-link::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.5s var(--ease-out);
+}
+.se-lead-card:hover .se-ink-link::before,
+.se-scroll-stage:hover .se-ink-link::before,
+.se-ink-link:hover::before {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+.se-ink-link--cinnabar {
+  color: var(--cinnabar);
+}
+
+/* 4. Grand Lead Feature Spread */
+.se-lead-section {
+  padding-block: 3rem;
+  border-bottom: 1px solid var(--hairline);
+}
+@media (min-width: 640px) {
+  .se-lead-section { padding-block: 4.75rem; }
+}
+
+.se-lead-card {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  align-items: center;
+}
+@media (min-width: 1024px) {
+  .se-lead-card {
+    grid-template-columns: 7fr 5fr;
+    gap: 3.25rem;
+  }
+}
+
+.se-lead-card:hover .se-plate-img {
+  transform: scale(1.036);
+}
+.se-lead-card:hover .se-lead-title {
+  color: var(--cinnabar);
+}
+
+.se-lead-media {
+  display: flex;
+  align-items: stretch;
+  gap: 1.4rem;
+}
+
+.se-lead-spine {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 0.25rem 1rem 0.25rem 0;
+  border-right: 1px solid var(--hairline);
+  flex-shrink: 0;
+}
+@media (min-width: 640px) {
+  .se-lead-spine { display: flex; }
+}
+
+.se-lead-spine-vol {
+  font-family: var(--font-kaiti);
+  font-size: 12px;
+  color: var(--cinnabar);
+}
+
+.se-lead-spine-cap {
+  font-family: var(--font-serif-zh);
+  font-size: 11px;
+  color: var(--ink-faint);
+}
+
+.se-lead-plate-wrap {
+  flex: 1;
+  min-width: 0;
+}
+
+.se-lead-body {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+}
+@media (min-width: 1024px) {
+  .se-lead-body { padding-left: 0.75rem; }
+}
+
+.se-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.7rem;
+  font-size: 12px;
+  letter-spacing: 0.22em;
+}
+
+.se-meta-vol {
+  font-family: var(--font-kaiti);
+  font-size: 14px;
+  color: var(--cinnabar);
+}
+.se-meta-rule {
+  width: 28px;
+  height: 1px;
+  background: rgba(141, 78, 55, 0.45);
+}
+.se-meta-kind {
+  color: var(--brass);
+}
+.se-meta-date {
+  font-family: var(--font-fashion);
+  font-size: 13px;
+  color: var(--ink-faint);
+}
+
+.se-lead-title {
+  margin: 0;
+  font-family: var(--font-serif-zh);
+  font-weight: 400;
+  font-size: clamp(1.65rem, 2.65vw, 2.35rem);
+  line-height: 1.44;
+  letter-spacing: 0.05em;
+  color: var(--ink);
+  transition: color 0.3s ease;
+}
+
+.se-lead-excerpt {
+  margin: 0;
+  font-family: var(--font-serif-zh);
+  font-size: 15px;
+  line-height: 2.05;
+  letter-spacing: 0.04em;
+  color: #44504A;
+}
+
+.se-lead-foot {
+  padding-top: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* 5. Synthesized Eastern Archive × Sticky Hanging-Scroll Plate */
+.se-archive-section {
+  padding-top: 3.5rem;
+}
+@media (min-width: 640px) {
+  .se-archive-section { padding-top: 4.75rem; }
+}
+
+.se-section-bar {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 2.25rem;
+  font-size: 11px;
+  letter-spacing: 0.26em;
+  color: var(--ink-faint);
+}
+.se-section-hint {
+  display: none;
+}
+@media (min-width: 1024px) {
+  .se-section-hint { display: inline; }
+}
+
+.se-archive-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3rem;
+  align-items: start;
+}
+@media (min-width: 1024px) {
+  .se-archive-grid {
+    grid-template-columns: 7fr 5fr;
+    gap: 4rem;
+  }
+}
+
+.se-rows {
+  border-top: 1px solid var(--hairline-mid);
+}
+
+.se-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.25rem;
+  padding-block: 2rem;
+  border-bottom: 1px solid var(--hairline);
+  transition: border-color 0.35s ease;
+}
+@media (min-width: 640px) {
+  .se-row {
+    gap: 1.75rem;
+    padding-block: 2.25rem;
+  }
+}
+
+.se-row:hover,
+.se-row.is-active {
+  border-bottom-color: rgba(156, 122, 66, 0.55);
+}
+
+.se-row-vol-col {
+  padding: 0.2rem 1rem 0.2rem 0;
+  border-right: 1px solid rgba(17, 28, 24, 0.12);
+  align-self: stretch;
+  flex-shrink: 0;
+}
+
+.se-row-vol {
+  font-family: var(--font-kaiti);
+  font-size: 12px;
+  color: var(--ink-faint);
+  transition: color 0.3s ease;
+}
+.se-row:hover .se-row-vol,
+.se-row.is-active .se-row-vol {
+  color: var(--cinnabar);
+}
+
+.se-row-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.se-row-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+}
+
+.se-row-title {
+  margin: 0;
+  font-family: var(--font-serif-zh);
+  font-weight: 400;
+  font-size: clamp(1.2rem, 1.9vw, 1.44rem);
+  line-height: 1.48;
+  letter-spacing: 0.05em;
+  color: var(--ink);
+  transition: transform 0.55s var(--ease-out), color 0.3s ease;
+}
+.se-row:hover .se-row-title,
+.se-row.is-active .se-row-title {
+  transform: translateX(8px);
+  color: var(--cinnabar);
+}
+
+.se-row-excerpt {
+  margin: 0;
+  font-family: var(--font-serif-zh);
+  font-size: 14px;
+  line-height: 1.95;
+  letter-spacing: 0.03em;
+  color: var(--ink-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.se-row-mobile-plate {
+  margin-top: 0.6rem;
+}
+@media (min-width: 1024px) {
+  .se-row-mobile-plate { display: none; }
+}
+
+/* Sticky Hanging-Scroll Plate (Desktop Right Column) */
+.se-scroll-col {
+  display: none;
+}
+@media (min-width: 1024px) {
+  .se-scroll-col {
+    display: block;
+    position: sticky;
+    top: 5.5rem;
+  }
+}
+
+.se-scroll-stage {
+  display: block;
+}
+.se-scroll-stage:hover .se-plate-img {
+  transform: scale(1.036);
+}
+
+.se-scroll-frame {
+  display: flex;
+  align-items: stretch;
+  gap: 1rem;
+}
+
+.se-scroll-plate-wrap {
+  flex: 1;
+  min-width: 0;
+}
+
+.se-scroll-margin {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 0.2rem 0 0.2rem 0.75rem;
+  border-left: 1px solid var(--hairline);
+  flex-shrink: 0;
+}
+
+.se-scroll-cap {
+  font-family: var(--font-kaiti);
+  font-size: 12px;
+  color: var(--cinnabar);
+}
+
+.se-scroll-num {
+  font-family: var(--font-fashion);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: var(--ink-faint);
+}
+
+.se-scroll-foot {
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--hairline);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.se-scroll-quote {
+  margin: 0;
+  font-family: var(--font-serif-zh);
+  font-size: 14px;
+  line-height: 1.98;
+  letter-spacing: 0.04em;
+  color: #3A4640;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Load More Button (Only Shown When > 18 Articles) */
+.se-more-wrap {
+  margin-top: 2.5rem;
+  text-align: center;
+}
+.se-more-btn {
+  padding: 0.75rem 2rem;
+  border: 1px solid rgba(17, 28, 24, 0.28);
+  font-size: 12px;
+  letter-spacing: 0.24em;
+  color: var(--ink);
+  transition: border-color 0.25s ease, color 0.25s ease, background-color 0.25s ease;
+}
+.se-more-btn:hover {
+  border-color: var(--cinnabar);
+  color: var(--cinnabar);
+}
+
+/* Empty State */
+.se-empty {
+  padding-block: 5.5rem;
+  text-align: center;
+  font-family: var(--font-serif-zh);
+  font-size: 15px;
+  letter-spacing: 0.12em;
+  color: var(--ink-muted);
+}
+
+/* 6. Quiet Eastern Book Colophon Footer */
+.se-footer {
+  margin-top: 5.5rem;
+  padding-top: 2.25rem;
+  border-top: 2px solid var(--hairline-strong);
+}
+
+.se-footer-inner {
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--hairline);
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+@media (min-width: 768px) {
+  .se-footer-inner {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+}
+
+.se-colophon-motto {
+  margin: 0 0 0.45rem;
+  font-family: var(--font-kaiti);
+  font-size: 16px;
+  letter-spacing: 0.26em;
+  color: var(--ink);
+}
+
+.se-colophon-sub {
+  margin: 0;
+  font-family: var(--font-fashion);
+  font-size: 11px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.se-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2rem;
+}
+
+/* No-JS / Crawler Clean Fallback Styling for Raw #journal */
+#journal {
+  max-width: 920px;
+  margin: 3rem auto;
+  padding: 0 1.5rem;
+}
+#journal .orb {
+  display: none;
+}
+#journal .card {
+  padding: 1.75rem 0;
+  border-bottom: 1px solid var(--hairline);
+}
+#journal .card h2 {
+  font-family: var(--font-serif-zh);
+  font-weight: 400;
+  margin: 0.45rem 0 0.7rem;
+}
+#journal .card p {
+  color: var(--ink-muted);
+}
+#journal .button {
+  display: inline-block;
+  margin-top: 0.75rem;
+  font-size: 13px;
+  letter-spacing: 0.16em;
+  color: var(--cinnabar);
+  border-bottom: 1px solid var(--cinnabar);
+  padding-bottom: 2px;
+}
